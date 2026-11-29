@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mark Campbell | Portfolio</title>
-<meta name="description" content="Mark Campbell: software engineer building reliable systems, learning the theory behind them, and showing the work.">
+<meta name="description" content="Mark Campbell: software engineer. What I can do, what I have studied, and what I have done.">
 <style>
   :root {
     --bg: #f5f7fb;
@@ -154,7 +154,7 @@
 
   .lede { margin: -8px 0 20px; color: var(--muted); }
 
-  /* Project cards */
+  /* Can do cards */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -187,31 +187,26 @@
     font-weight: 600;
     padding: 2px 10px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .tag.muted-tag {
     background: #eef1f6;
     color: var(--muted);
   }
 
-  .project .link {
+  .request {
     margin-top: auto;
-    font-weight: 600;
     font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
   }
 
-  .subhead {
-    margin: 28px 0 12px;
+  .request:hover { text-decoration: underline; }
+
+  .note {
+    margin: 18px 0 0;
     font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     color: var(--muted);
   }
 
-  /* Skills */
+  /* Chips (Learned, Skills) */
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -230,7 +225,21 @@
     font-weight: 500;
   }
 
-  /* Journey */
+  .chips.studied li {
+    background: #f1f3f7;
+    color: var(--text);
+    border: 1px dashed #c3ccd9;
+  }
+
+  .subhead {
+    margin: 24px 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* Have done timeline */
   .timeline {
     position: relative;
     padding-left: 28px;
@@ -272,9 +281,7 @@
     color: var(--accent);
   }
 
-  .stop .what {
-    font-weight: 600;
-  }
+  .stop .what { font-weight: 600; }
 
   .stop .where {
     font-size: 14px;
@@ -326,9 +333,9 @@
   <nav class="nav">
     <a class="brand" href="#top">Mark Campbell</a>
     <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#journey">Journey</a>
+      <a href="#can-do">Can do</a>
+      <a href="#learned">Learned</a>
+      <a href="#have-done">Have done</a>
       <a href="#now">Now</a>
       <a href="#contact">Contact</a>
       <a href="resume.html">Resume</a>
@@ -343,88 +350,96 @@
     <p class="sub">Software Engineer · Java, Spring, APIs, Cloud, CI/CD · Bargersville, Indiana</p>
     <div class="buttons">
       <a class="btn btn-primary" href="resume.html">View resume</a>
+      <a class="btn btn-ghost" href="https://github.com/AsyncOperator09">GitHub</a>
     </div>
   </div>
 </div>
 
 <main>
 
-  <section class="card" id="projects">
-    <h2>Projects</h2>
-    <p class="lede">The areas of programming I have worked through. Original projects will be added once I have written them and can explain every part.</p>
+  <section class="card" id="can-do">
+    <h2>What I can do</h2>
+    <p class="lede">Each area below is shown in code I wrote.</p>
 
-    <p class="subhead">Areas of programming</p>
     <div class="grid">
       <article class="project">
-        <span class="tag muted-tag">Foundations</span>
+        <span class="tag">Foundations</span>
         <h3>Program logic</h3>
-        <p>Decisions, loops, functions, and arrays. Breaking a problem into steps, then turning those steps into working code.</p>
+        <p>Wrote programs that make decisions and repeat steps, using methods that read input and return results.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Input &amp; output</span>
-        <h3>Console and error handling</h3>
-        <p>Reading user input, handling bad input with exceptions, and working with command-line arguments and redirected input and output.</p>
+        <span class="tag">Input and errors</span>
+        <h3>Console input and error handling</h3>
+        <p>Read user input from the console, and caught exceptions so bad input is handled instead of crashing the program.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Simulation</span>
-        <h3>Random numbers and formatting</h3>
-        <p>Generating random data for simulations, measuring elapsed time, and formatting results for readable output.</p>
+        <span class="tag">Simulation</span>
+        <h3>Formatted output and random numbers</h3>
+        <p>Ran simulations on random data and formatted the results into readable output.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Data files</span>
-        <h3>Reading and writing data</h3>
-        <p>Writing text data files and reading them back with two different reader approaches, then choosing between them.</p>
+        <span class="tag">Input and data</span>
+        <h3>Command-line arguments and 2-D arrays</h3>
+        <p>Processed values passed on the command line, and worked with two-dimensional arrays.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Design</span>
-        <h3>Object-oriented design</h3>
-        <p>Classes with constructors, access control, static members, copy constructors, and arrays of objects. Writing the class first, then the code that uses it.</p>
+        <span class="tag">Files</span>
+        <h3>Text files</h3>
+        <p>Wrote output to text files, and read and processed the contents of files.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Memory</span>
-        <h3>Recursion and dynamic memory</h3>
-        <p>Writing recursive functions, tracing the call stack by hand, and allocating memory at run time.</p>
+        <span class="tag">Design</span>
+        <h3>Classes and objects</h3>
+        <p>Wrote classes with constructors, private data, and static members, and used them in programs.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Data structures</span>
-        <h3>Linked structures</h3>
-        <p>Singly, circular, and doubly linked lists, including dummy head nodes. Drawing each change before writing the code.</p>
+        <span class="tag">Data structures</span>
+        <h3>Linked lists</h3>
+        <p>Built and traversed linked lists with a dummy head node, and sorted a list read from a file.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Design</span>
-        <h3>Inheritance and polymorphism</h3>
-        <p>Derived classes, access levels, method overriding, and abstract classes that define shared behavior.</p>
+        <span class="tag">Algorithms</span>
+        <h3>Recursion</h3>
+        <p>Wrote a recursive function that sums the values in an array.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
       <article class="project">
-        <span class="tag muted-tag">Algorithms</span>
-        <h3>Searching and sorting</h3>
-        <p>Binary search, bubble sort, and selection sort, along with how each one's cost grows with the input size.</p>
+        <span class="tag">Algorithms</span>
+        <h3>Sorting</h3>
+        <p>Wrote selection sort on arrays.</p>
+        <a class="request" href="#contact">Request code →</a>
       </article>
     </div>
+
+    <p class="note">Code for these areas is available to employers on request.</p>
   </section>
 
-  <section class="card" id="skills">
-    <h2>Skills</h2>
-    <ul class="chips">
-      <li>Java</li>
-      <li>JavaScript</li>
-      <li>Python</li>
-      <li>Spring Boot</li>
-      <li>APIs</li>
-      <li>AWS</li>
-      <li>Docker</li>
-      <li>CI/CD</li>
-      <li>Test automation</li>
-      <li>PostgreSQL</li>
-      <li>Splunk</li>
-      <li>Claude Code</li>
-      <li>Model Context Protocol (MCP)</li>
-      <li>Agile</li>
+  <section class="card" id="learned">
+    <h2>Learned</h2>
+    <p class="lede">Topics I have studied and can explain. Not yet shown in my own code.</p>
+    <ul class="chips studied">
+      <li>Binary search</li>
+      <li>Bubble sort</li>
+      <li>Inheritance and polymorphism</li>
+      <li>Abstract classes and methods</li>
+      <li>Circular and doubly linked lists</li>
+      <li>Operator overloading</li>
+      <li>Copy constructors</li>
+      <li>Access modifiers: protected and package</li>
+      <li>The Object class</li>
+      <li>Dynamic memory and the call stack</li>
     </ul>
   </section>
 
-  <section class="card" id="journey">
-    <h2>Journey</h2>
+  <section class="card" id="have-done">
+    <h2>Have done</h2>
     <div class="timeline">
       <div class="stop">
         <div class="when">2004 – 2009</div>
@@ -456,15 +471,33 @@
         <div class="what">B.S., Computer Science (in progress)</div>
         <div class="where">Indiana University Southeast · expected August 2029</div>
       </div>
+      <div class="stop">
+        <div class="when">2025</div>
+        <div class="what">Two Java programming courses</div>
+        <div class="where">Completed coursework, with homework and lab code available on request</div>
+      </div>
     </div>
+
+    <p class="subhead">Professional tools</p>
+    <ul class="chips">
+      <li>Java</li>
+      <li>Spring Boot</li>
+      <li>APIs</li>
+      <li>AWS</li>
+      <li>Docker</li>
+      <li>CI/CD</li>
+      <li>Test automation</li>
+      <li>PostgreSQL</li>
+      <li>Splunk</li>
+      <li>Claude Code</li>
+      <li>Model Context Protocol (MCP)</li>
+      <li>Agile</li>
+    </ul>
   </section>
 
   <section class="card" id="now">
     <h2>Now</h2>
-    <div class="placeholder">
-      <!-- TODO before publishing: replace with what you are learning this term. -->
-      [Placeholder: a short note on what you are learning right now.]
-    </div>
+    <p>Starting <strong>Data Structures</strong> and <strong>Fundamentals of Computer Networks</strong> in the Spring 2027 semester.</p>
   </section>
 
   <section class="card" id="contact">
@@ -474,6 +507,7 @@
       <a href="https://github.com/AsyncOperator09">GitHub</a>
       <a href="resume.html">Resume</a>
     </div>
+    <p class="note">Homework and lab code is available to employers on request.</p>
   </section>
 
 </main>
