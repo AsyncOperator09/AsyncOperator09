@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mark Campbell | Software Engineer</title>
-<meta name="description" content="Mark Campbell, Software Engineer: Java, Spring, APIs, cloud, CI/CD, and AI-assisted development.">
+<title>Mark Campbell | Portfolio</title>
+<meta name="description" content="Mark Campbell: software engineer building reliable systems, learning the theory behind them, and showing the work.">
 <style>
   :root {
     --bg: #f5f7fb;
@@ -19,23 +19,7 @@
     --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.05);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1420;
-      --surface: #171e2e;
-      --text: #e6eaf2;
-      --muted: #9aa4b8;
-      --accent: #7fb0ff;
-      --accent-soft: #1d2a44;
-      --border: #26304a;
-      --hero-from: #0b1426;
-      --hero-to: #1b3b74;
-      --shadow: none;
-    }
-  }
-
   * { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
   body {
@@ -49,7 +33,9 @@
 
   a { color: var(--accent); }
 
-  /* Top navigation */
+  section { scroll-margin-top: 80px; }
+
+  /* Navigation */
   .site-header {
     position: sticky;
     top: 0;
@@ -66,19 +52,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 
   .brand {
     font-weight: 700;
     color: var(--text);
     text-decoration: none;
-    letter-spacing: 0.2px;
   }
 
-  .nav-links {
-    display: flex;
-    gap: 22px;
-  }
+  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
   .nav-links a {
     color: var(--muted);
@@ -92,14 +75,11 @@
   /* Hero */
   .hero {
     background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
-    color: #ffffff;
-    padding: 72px 24px 64px;
+    color: #fff;
+    padding: 72px 24px 80px;
   }
 
-  .hero-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-  }
+  .hero-inner { max-width: 1040px; margin: 0 auto; }
 
   .hero h1 {
     margin: 0 0 8px;
@@ -108,24 +88,20 @@
     letter-spacing: -0.5px;
   }
 
-  .hero .headline {
+  .hero .statement {
     margin: 0 0 12px;
-    font-size: clamp(17px, 2.4vw, 20px);
+    font-size: clamp(18px, 2.6vw, 22px);
     color: #dfe9ff;
     max-width: 720px;
   }
 
-  .hero .location {
+  .hero .sub {
     margin: 0 0 28px;
     font-size: 15px;
     color: #c4d4f5;
   }
 
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
   .btn {
     display: inline-block;
@@ -134,26 +110,18 @@
     font-weight: 600;
     font-size: 15px;
     text-decoration: none;
-    border: 1px solid #ffffff;
-    transition: transform 0.15s ease, background 0.15s ease;
+    border: 1px solid #fff;
+    transition: transform 0.15s ease;
   }
 
   .btn:hover { transform: translateY(-1px); }
-
-  .btn-primary {
-    background: #ffffff;
-    color: #14284b;
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: #ffffff;
-  }
+  .btn-primary { background: #fff; color: #14284b; }
+  .btn-ghost { background: transparent; color: #fff; }
 
   /* Layout */
   main {
     max-width: 1040px;
-    margin: -32px auto 0;
+    margin: -40px auto 0;
     padding: 0 24px 48px;
     position: relative;
   }
@@ -167,13 +135,10 @@
     margin-bottom: 24px;
   }
 
-  section { scroll-margin-top: 80px; }
-
   h2 {
-    margin: 0 0 20px;
+    margin: 0 0 18px;
     font-size: 22px;
     letter-spacing: -0.2px;
-    color: var(--text);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -187,17 +152,89 @@
     background: var(--accent);
   }
 
-  .summary p {
-    margin: 0 0 14px;
-    color: var(--text);
+  .lede { margin: -8px 0 20px; color: var(--muted); }
+
+  /* Project cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
   }
 
-  .summary p:last-child { margin-bottom: 0; }
+  .project {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 
-  /* Experience timeline */
+  .project h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .project p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .tag {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tag.muted-tag {
+    background: #eef1f6;
+    color: var(--muted);
+  }
+
+  .project .link {
+    margin-top: auto;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .subhead {
+    margin: 28px 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* Skills */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Journey */
   .timeline {
     position: relative;
     padding-left: 28px;
+    margin: 0;
   }
 
   .timeline::before {
@@ -210,18 +247,18 @@
     background: var(--border);
   }
 
-  .job {
+  .stop {
     position: relative;
-    padding-bottom: 26px;
+    margin-bottom: 18px;
   }
 
-  .job:last-child { padding-bottom: 0; }
+  .stop:last-child { margin-bottom: 0; }
 
-  .job::before {
+  .stop::before {
     content: "";
     position: absolute;
     left: -28px;
-    top: 7px;
+    top: 6px;
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -229,124 +266,32 @@
     border: 3px solid var(--accent);
   }
 
-  .job-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 16px;
-  }
-
-  .job-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 650;
-    color: var(--text);
-  }
-
-  .job-org {
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .chip-date {
-    display: inline-block;
-    padding: 2px 12px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
+  .stop .when {
     font-size: 13px;
     font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .job-sub {
-    margin: 2px 0 8px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  .job ul {
-    margin: 8px 0 0;
-    padding-left: 18px;
-  }
-
-  .job li {
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-
-  .job li::marker { color: var(--accent); }
-
-  /* Education */
-  .edu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-
-  .edu {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-  }
-
-  .edu h3 {
-    margin: 0 0 4px;
-    font-size: 17px;
-    color: var(--text);
-  }
-
-  .edu .school {
     color: var(--accent);
+  }
+
+  .stop .what {
     font-weight: 600;
-    margin-bottom: 8px;
   }
 
-  .edu .when {
+  .stop .where {
     font-size: 14px;
     color: var(--muted);
   }
 
-  /* Skills */
-  .skill-groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-  }
-
-  .skill-group h3 {
-    margin: 0 0 10px;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+  /* Now placeholder */
+  .placeholder {
+    border: 2px dashed #c9d3e3;
+    border-radius: 12px;
+    padding: 18px 20px;
     color: var(--muted);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags li {
-    padding: 5px 12px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
     font-size: 14px;
-    font-weight: 500;
   }
 
   /* Contact */
-  .contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
   .contact-links a {
     padding: 10px 18px;
@@ -355,13 +300,9 @@
     text-decoration: none;
     color: var(--text);
     font-weight: 600;
-    transition: border-color 0.15s ease, color 0.15s ease;
   }
 
-  .contact-links a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
 
   footer {
     text-align: center;
@@ -371,47 +312,11 @@
   }
 
   @media (max-width: 720px) {
-    .nav-links { gap: 14px; }
+    .nav-links { gap: 12px; }
     .nav-links a { font-size: 13px; }
     .card { padding: 24px 20px; }
-    .hero { padding: 56px 20px 52px; }
+    .hero { padding: 56px 20px 64px; }
     main { padding: 0 16px 40px; }
-  }
-
-  @media (max-width: 480px) {
-    .nav-links .hide-sm { display: none; }
-  }
-
-  @media print {
-    @page { margin: 0.6in; }
-    body { background: #fff; color: #000; font-size: 11pt; }
-    .site-header, .buttons, .contact-links, footer { display: none; }
-    .hero {
-      background: none;
-      color: #000;
-      padding: 0 0 12px;
-      border-bottom: 2px solid #1f5fbf;
-    }
-    .hero .headline, .hero .location { color: #333; }
-    .hero h1 { font-size: 24pt; color: #000; }
-    main { margin: 0; padding: 0; max-width: none; }
-    .card {
-      box-shadow: none;
-      border: none;
-      padding: 0;
-      margin-bottom: 14px;
-      border-radius: 0;
-    }
-    h2 { font-size: 12pt; }
-    h2::before { display: none; }
-    .job, .edu { break-inside: avoid; }
-    .chip-date { background: none; color: #000; padding: 0; }
-    .job-org, .edu .school { color: #000; }
-    .tags li { background: none; border: 1px solid #999; color: #000; }
-    .timeline::before, .job::before { display: none; }
-    .timeline { padding-left: 0; }
-    .edu { border: none; padding: 0; }
-    a { color: #000; text-decoration: none; }
   }
 </style>
 </head>
@@ -421,10 +326,12 @@
   <nav class="nav">
     <a class="brand" href="#top">Mark Campbell</a>
     <div class="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#now">Now</a>
       <a href="#contact">Contact</a>
+      <a href="resume.html">Resume</a>
     </div>
   </nav>
 </header>
@@ -432,177 +339,140 @@
 <div class="hero" id="top">
   <div class="hero-inner">
     <h1>Mark Campbell</h1>
-    <p class="headline">Software Engineer | Java, Spring, APIs, Cloud, CI/CD | AI-Assisted Development | Navy Veteran</p>
-    <p class="location">Bargersville, Indiana</p>
+    <p class="statement">I build reliable software, and I learn the theory behind it in the open.</p>
+    <p class="sub">Software Engineer · Java, Spring, APIs, Cloud, CI/CD · Bargersville, Indiana</p>
     <div class="buttons">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/markcampbell-swe">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/AsyncOperator09">GitHub</a>
+      <a class="btn btn-primary" href="resume.html">View resume</a>
     </div>
   </div>
 </div>
 
 <main>
 
-  <section class="card summary" id="summary">
-    <h2>Summary</h2>
-    <p>Navy veteran turned software engineer with over a decade of experience building and supporting enterprise systems at State Farm and Liberty Mutual. I work across Java, JavaScript, Python, APIs, cloud, CI/CD, testing, security, and production support in insurance and government environments.</p>
-    <p>I currently work on a high-traffic insurance quoting system, including its APIs, automated test suite, and customer-facing web UI, and I take part in production support and on-call rotations. I use AI agents such as Claude Code on production repositories to ship faster without giving up reliability or security.</p>
-  </section>
+  <section class="card" id="projects">
+    <h2>Projects</h2>
+    <p class="lede">The areas of programming I have worked through. Original projects will be added once I have written them and can explain every part.</p>
 
-  <section class="card" id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Software Engineer <span class="job-org">· State Farm</span></h3>
-          <span class="chip-date">Jan 2024 – Present</span>
-        </div>
-        <p class="job-sub">Remote</p>
-        <ul>
-          <li>Build and support a high-traffic insurance quoting system, including its APIs, automated test suite, and customer-facing web UI, using Java, Spring, JavaScript, CI/CD pipelines, and containerized cloud environments (OpenShift, Argo CD).</li>
-          <li>Use AI coding agents (Claude Code) on production repositories, with reusable repo context that cuts agent setup time and token cost.</li>
-          <li>Designed a token-efficient status-reporting workflow: GitLab GraphQL API data to JSON to AI summary, with scripts handling the mechanical steps.</li>
-          <li>Built an on-call readiness playbook covering outage triage, deployment support, bridge communication, and escalation (Dynatrace, Splunk).</li>
-          <li>Found redundant API calls in a customer quote flow through network analysis and delivered impact findings and proposed fixes to the owning team.</li>
-          <li>Evaluated Model Context Protocol (MCP) for connecting AI assistants to internal developer tooling.</li>
-          <li>Earlier in this role, on the AI chatbot platform team: supported Dialogflow-based chatbot workflows and fulfillment services, troubleshooting integrations and applying GenAI tools where appropriate.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Senior Software Engineer <span class="job-org">· Liberty Mutual Insurance</span></h3>
-          <span class="chip-date">Oct 2019 – Dec 2023</span>
-        </div>
-        <ul>
-          <li>Built 3+ Java API services from scratch with my team in a microservice architecture, and owned them in production.</li>
-          <li>Owned a UI and its API gateway built on Spring Cloud.</li>
-          <li>Developed AWS Lambda functions in Java and Python, and owned the team's Amazon Aurora PostgreSQL database.</li>
-          <li>Kept production services stable through monitoring and troubleshooting, and supported off-hours deployments and release validation.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Software Engineer <span class="job-org">· Liberty Mutual Insurance</span></h3>
-          <span class="chip-date">Mar 2018 – Oct 2019</span>
-        </div>
-        <ul>
-          <li>Delivered full-stack enterprise application changes on an Agile team using Java, Spring, React, Node.js, and AWS (including Aurora PostgreSQL).</li>
-          <li>Refined Agile stories with engineers, product owners, business stakeholders, and solution engineers.</li>
-          <li>Analyzed and resolved system issues through technical implementation and release validation, and provided operational support to keep enterprise applications stable.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Technical Analyst / Software Developer <span class="job-org">· State Farm</span></h3>
-          <span class="chip-date">Jul 2014 – Mar 2018</span>
-        </div>
-        <p class="job-sub">Bloomington, Illinois · On-site</p>
-        <ul>
-          <li>Built a Java service integrated with IBM Optim that cut customer lead time from an average of 5 minutes to under 1 minute.</li>
-          <li>Developed enterprise data automation and database tooling: IBM Optim integration, distributed ETL, Java services, Lua scripting, and Spring-based batch and integration workflows.</li>
-          <li>Automated data scrubbing and Optim/database object creation, and supported DBMS configuration across DB2 and Oracle environments.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Mainframe Developer (Contract) <span class="job-org">· TEKsystems, assigned to State Farm</span></h3>
-          <span class="chip-date">Jul 2012 – Jul 2014</span>
-        </div>
-        <ul>
-          <li>Supported enterprise mainframe batch processing with JCL. Converted to a full-time State Farm role in July 2014.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Lead Technical Analyst <span class="job-org">· Insight Technology Solutions</span></h3>
-          <span class="chip-date">Jan 2010 – Jul 2012</span>
-        </div>
-        <p class="job-sub">Clinton, Mississippi · On-site</p>
-        <ul>
-          <li>Led a team of 13 Technical Analysts supporting Department of Homeland Security operations as a subcontractor with Lockheed Martin.</li>
-          <li>Coordinated technical support and maintained service quality, improved operational continuity, and used Lua scripting to automate repetitive tasks and improve team productivity.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <h3 class="job-title">Information System Technician <span class="job-org">· U.S. Department of the Navy</span></h3>
-          <span class="chip-date">Jul 2004 – Jul 2009</span>
-        </div>
-        <p class="job-sub">Norfolk, Virginia · On-site</p>
-        <ul>
-          <li>Supported mission-critical Navy communication and information systems in operational environments, including two war-zone deployments.</li>
-          <li>Served as Communications Watch Officer for 40+ personnel and 65+ critical communication circuits.</li>
-          <li>Troubleshot network, desktop, account, workstation, and communication system issues, including shipboard Top Secret network and communication systems.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="card" id="education">
-    <h2>Education</h2>
-    <div class="edu-grid">
-      <div class="edu">
-        <h3>B.S., Computer Science</h3>
-        <div class="school">Indiana University Southeast</div>
-        <div class="when">In progress · expected Aug 2029</div>
-      </div>
-      <div class="edu">
-        <h3>B.S., Information Technology</h3>
-        <div class="school">Indiana Wesleyan University</div>
-        <div class="when">Oct 2010 – Aug 2013</div>
-      </div>
+    <p class="subhead">Areas of programming</p>
+    <div class="grid">
+      <article class="project">
+        <span class="tag muted-tag">Foundations</span>
+        <h3>Program logic</h3>
+        <p>Decisions, loops, functions, and arrays. Breaking a problem into steps, then turning those steps into working code.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Input &amp; output</span>
+        <h3>Console and error handling</h3>
+        <p>Reading user input, handling bad input with exceptions, and working with command-line arguments and redirected input and output.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Simulation</span>
+        <h3>Random numbers and formatting</h3>
+        <p>Generating random data for simulations, measuring elapsed time, and formatting results for readable output.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Data files</span>
+        <h3>Reading and writing data</h3>
+        <p>Writing text data files and reading them back with two different reader approaches, then choosing between them.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Design</span>
+        <h3>Object-oriented design</h3>
+        <p>Classes with constructors, access control, static members, copy constructors, and arrays of objects. Writing the class first, then the code that uses it.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Memory</span>
+        <h3>Recursion and dynamic memory</h3>
+        <p>Writing recursive functions, tracing the call stack by hand, and allocating memory at run time.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Data structures</span>
+        <h3>Linked structures</h3>
+        <p>Singly, circular, and doubly linked lists, including dummy head nodes. Drawing each change before writing the code.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Design</span>
+        <h3>Inheritance and polymorphism</h3>
+        <p>Derived classes, access levels, method overriding, and abstract classes that define shared behavior.</p>
+      </article>
+      <article class="project">
+        <span class="tag muted-tag">Algorithms</span>
+        <h3>Searching and sorting</h3>
+        <p>Binary search, bubble sort, and selection sort, along with how each one's cost grows with the input size.</p>
+      </article>
     </div>
   </section>
 
   <section class="card" id="skills">
     <h2>Skills</h2>
-    <div class="skill-groups">
-      <div class="skill-group">
-        <h3>Languages &amp; Frameworks</h3>
-        <ul class="tags">
-          <li>Java</li><li>JavaScript</li><li>Python</li><li>Spring Boot</li><li>Spring Cloud</li><li>Node.js</li><li>React</li><li>Lua</li>
-        </ul>
+    <ul class="chips">
+      <li>Java</li>
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>Spring Boot</li>
+      <li>APIs</li>
+      <li>AWS</li>
+      <li>Docker</li>
+      <li>CI/CD</li>
+      <li>Test automation</li>
+      <li>PostgreSQL</li>
+      <li>Splunk</li>
+      <li>Claude Code</li>
+      <li>Model Context Protocol (MCP)</li>
+      <li>Agile</li>
+    </ul>
+  </section>
+
+  <section class="card" id="journey">
+    <h2>Journey</h2>
+    <div class="timeline">
+      <div class="stop">
+        <div class="when">2004 – 2009</div>
+        <div class="what">Information Systems Technician, U.S. Navy</div>
+        <div class="where">Communication and information systems, including two deployments</div>
       </div>
-      <div class="skill-group">
-        <h3>Cloud &amp; DevOps</h3>
-        <ul class="tags">
-          <li>AWS</li><li>AWS Lambda</li><li>Docker</li><li>OpenShift</li><li>Argo CD</li><li>CI/CD</li><li>GitLab</li>
-        </ul>
+      <div class="stop">
+        <div class="when">2010 – 2013</div>
+        <div class="what">Lead Technical Analyst, then a degree in Information Technology</div>
+        <div class="where">Insight Technology Solutions · Indiana Wesleyan University (B.S., 2013)</div>
       </div>
-      <div class="skill-group">
-        <h3>Data &amp; Monitoring</h3>
-        <ul class="tags">
-          <li>PostgreSQL (Aurora)</li><li>DB2</li><li>Oracle</li><li>Splunk</li><li>Dynatrace</li><li>IBM Optim</li><li>JCL</li><li>Mainframe batch processing</li>
-        </ul>
+      <div class="stop">
+        <div class="when">2012 – 2018</div>
+        <div class="what">Mainframe developer, then Technical Analyst and Software Developer</div>
+        <div class="where">Contract through TEKsystems, then full-time at State Farm</div>
       </div>
-      <div class="skill-group">
-        <h3>AI &amp; Tooling</h3>
-        <ul class="tags">
-          <li>Generative AI</li><li>Claude Code</li><li>Model Context Protocol (MCP)</li><li>Dialogflow</li>
-        </ul>
+      <div class="stop">
+        <div class="when">2018 – 2023</div>
+        <div class="what">Software Engineer, then Senior Software Engineer</div>
+        <div class="where">Liberty Mutual Insurance · Java microservices on AWS</div>
       </div>
-      <div class="skill-group">
-        <h3>Practices</h3>
-        <ul class="tags">
-          <li>Microservices</li><li>API development</li><li>Test automation</li><li>Production support</li><li>Agile</li>
-        </ul>
+      <div class="stop">
+        <div class="when">2024 – Present</div>
+        <div class="what">Software Engineer</div>
+        <div class="where">State Farm · Insurance quoting system, APIs, test automation, and AI-assisted development</div>
       </div>
+      <div class="stop">
+        <div class="when">2024 – Present</div>
+        <div class="what">B.S., Computer Science (in progress)</div>
+        <div class="where">Indiana University Southeast · expected August 2029</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="now">
+    <h2>Now</h2>
+    <div class="placeholder">
+      <!-- TODO before publishing: replace with what you are learning this term. -->
+      [Placeholder: a short note on what you are learning right now.]
     </div>
   </section>
 
   <section class="card" id="contact">
     <h2>Contact</h2>
     <div class="contact-links">
-      <a href="https://www.linkedin.com/in/markcampbell-swe">LinkedIn: markcampbell-swe</a>
-      <a href="https://github.com/AsyncOperator09">GitHub: AsyncOperator09</a>
+      <a href="https://www.linkedin.com/in/markcampbell-swe">LinkedIn</a>
+      <a href="https://github.com/AsyncOperator09">GitHub</a>
+      <a href="resume.html">Resume</a>
     </div>
   </section>
 
